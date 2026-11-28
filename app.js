@@ -45,7 +45,7 @@ const PEOPLE = [
 ];
 
 /* 图片路径：统一走 WebP，版本号用于破缓存 */
-const V = 11;
+const V = 12;
 const P = n => `img/${n}.webp?v=${V}`;
 const HER_P = n => `img/${n}.webp?v=${V}`;
 
@@ -682,8 +682,8 @@ function tip(e) {
     <div class="m-b" style="text-align:center">
       <p style="font-size:13px;color:#666;line-height:1.7">吓得不敢关灯了？请作者喝杯奶茶压压惊，今晚她就不来找你（随缘，不扫也能走 🧋）</p>
       <div class="tip-grid">
-        <div class="tip-box"><img src="img/pay_wx.png" alt="微信打赏"><b>微信扫码 ¥5</b></div>
-        <div class="tip-box"><img src="img/pay_ali.png" alt="支付宝打赏"><b>支付宝扫码 ¥5</b></div>
+        <div class="tip-box"><img src="img/pay_wx.webp" alt="微信打赏"><b>微信扫码 ¥5</b></div>
+        <div class="tip-box"><img src="img/pay_ali.webp" alt="支付宝打赏"><b>支付宝扫码 ¥5</b></div>
       </div>
       <p style="font-size:12px;color:#aaa;margin-top:6px">手机端可长按或截屏扫码 · 感谢支持！</p></div>`);
 }
