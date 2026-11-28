@@ -13,7 +13,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const fresh = () => ({
   lv: 0, acts: 0, name: '', from: '', chat: 0, lvAt: Date.now(), actsAt: 0, start: Date.now(),
   ended: false, tip: false, forced: false, dialogs: 0, clues: [], swipes: 0,
-  agentNudged: false, callTries: 0, white: false
+  agentNudged: false, callTries: 0, white: false, askedName: false
 });
 let S;
 try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = fresh(); }
@@ -25,6 +25,10 @@ if (S.lv === 5) { S.lv = 0; S.ended = true; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 const sinceLv = () => (Date.now() - S.lvAt) / 1000;
 const myName = () => S.name || '新用户';
+/* 没填名字时用这个随机名，比「新用户」在结局里扎人得多 */
+const RAND_NAMES = ['陈默', '林一', '周野', '沈清', '许照', '苏南', '阿泽', '程亦',
+  '江晚', '顾青', '叶舟', '唐宁', '白露', '薄暮', '夏至', '立冬'];
+const randName = () => RAND_NAMES[Math.floor(Math.random() * RAND_NAMES.length)];
 
 /* ---------- 数据 ---------- */
 const HER = {
@@ -45,7 +49,7 @@ const PEOPLE = [
 ];
 
 /* 图片路径：统一走 WebP，版本号用于破缓存 */
-const V = 13;
+const V = 14;
 const P = n => `img/${n}.webp?v=${V}`;
 const HER_P = n => `img/${n}.webp?v=${V}`;
 
@@ -430,6 +434,71 @@ function profile(id) {
       });
     }, 2600);
   }
+
+  /* 第一次点进她的主页时问她「你叫什么」——
+     她想知道是谁在看自己，后面所有文本都会用上这个名字 */
+  if (!S.name && !S.askedName) {
+    S.askedName = true; save();
+    setTimeout(() => askName(), 1400);
+  }
+}
+
+/* ---------- 起名 ---------- */
+function askName(editMode) {
+  if ($('#modalMask').classList.contains('open')) return;
+  const sug = S.name || randName();
+  const intro = editMode
+    ? `<p style="font-size:13px;color:#888;line-height:1.8;margin:0 0 14px">改个名字，她下次就用新的叫你。</p>`
+    : `<p style="font-size:13px;color:#888;line-height:1.8;margin:0 0 4px">
+        知夏 刚刚看了你的主页。她说想先知道你的名字，</p>
+      <p style="font-size:13px;color:#888;line-height:1.8;margin:0 0 14px">
+        再决定要不要跟你聊。</p>`;
+  const m = modal(`<div class="m-h">${editMode ? '修改昵称' : '她想知道你是谁'}</div>
+    <div class="m-b">
+      ${intro}
+      <div class="f"><label>你的名字 / 昵称</label>
+        <input id="nmInput" placeholder="${sug}" maxlength="10" autocomplete="off" value="${editMode ? (S.name || '') : ''}"></div>
+      <div class="nm-sug">
+        <span class="nm-chip" data-nm="${sug}">🎲 帮我起一个</span>
+        <span class="nm-chip" data-nm="陈默">陈默</span>
+        <span class="nm-chip" data-nm="林一">林一</span>
+      </div>
+      <div class="m-btns">
+        <a class="btn line" id="nmSkip">${editMode ? '取消' : '先不告诉她'}</a>
+        <a class="btn" id="nmOk">就叫这个</a>
+      </div>
+      ${editMode ? '' : '<p style="font-size:11.5px;color:#bbb;margin-top:10px;text-align:center">不填也可以，但后面她会一直叫你「新用户」。</p>'}
+    </div>`);
+  const inp = m.querySelector('#nmInput');
+  const commit = (val) => {
+    const n = (val || '').trim().slice(0, 10);
+    if (n) { S.name = n; save(); SFX.ding(false); }
+    closeModal();
+    route(); applyLv(false);
+    if (n) {
+      /* 不在聊天页时不要把消息丢掉，改成一条轻提示 */
+      setTimeout(() => {
+        if (location.hash.startsWith('#/chat')) herSay([`${n}。`, '我记住了。']);
+        else toast(`知夏：${n}。我记住了。`, 3200);
+      }, 400);
+    }
+  };
+  m.querySelectorAll('.nm-chip').forEach(c => c.onclick = () => {
+    /* 第一个是「帮我起一个」：点一下换成新随机名并直接确定；其余是快捷填入 */
+    if (c.dataset.nm === sug) {
+      inp.value = randName();
+      setTimeout(() => commit(inp.value), 260);
+    } else {
+      inp.value = c.dataset.nm; inp.focus();
+    }
+  });
+  m.querySelector('#nmOk').onclick = () => commit(inp.value || sug);
+  m.querySelector('#nmSkip').onclick = () => {
+    closeModal();
+    if (!editMode) toast('她还是会叫你「新用户」的。', 2600);
+  };
+  inp.onkeydown = e => { if (e.key === 'Enter') m.querySelector('#nmOk').click(); };
+  setTimeout(() => { try { inp.focus(); } catch (e) { } }, 200);
 }
 function otherProfile(id) {
   const p = PEOPLE.find(x => x.id === id) || PEOPLE[0];
@@ -588,7 +657,7 @@ function me() {
         <div><b>${lv >= 3 ? '1 年' : '0'}</b><span>在线时长</span></div></div>
     </div>
     <div class="me-list">
-      <div data-act="${S.name ? 'soon' : 'login'}">${S.name ? '编辑资料' : '登录 / 注册'}<em>›</em></div>
+      <div data-act="${S.name ? 'rename' : 'login'}">${S.name ? '编辑资料' : '登录 / 注册'}<em>›</em></div>
       <div data-act="vip">同频会员<em>${lv >= 3 ? '已失效' : '未开通'} ›</em></div>
       <div data-act="soon">实名认证<em>${lv >= 3 ? '已注销' : '已通过'} ›</em></div>
       <div data-act="soon">我的喜欢<em>›</em></div>
@@ -612,7 +681,7 @@ function login() {
   };
   m.querySelector('#lGo').onclick = () => {
     const n = m.querySelector('#lName').value.trim();
-    if (n) { S.name = n.slice(0, 10); save(); }
+    if (n) { S.name = n.slice(0, 10); S.askedName = true; save(); }
     closeModal();
     toast(S.lv >= 2 ? '登录成功。欢迎回来。' : '登录成功');
     act(); route(); applyLv(false);
@@ -727,6 +796,7 @@ document.addEventListener('click', e => {
   if (a === 'soon') { toast(S.lv >= 3 ? rnd(['这里什么都没有。', '别乱跑。', '她不让你去那里。']) : '该功能正在升级中，敬请期待～'); act(); }
   else if (a === 'chat') { openChatPage(); act(); }
   else if (a === 'login') { login(); act(); }
+  else if (a === 'rename') { askName(true); act(); }
   else if (a === 'vip') { vip(); act(); }
   else if (a === 'share') { share(e); }
   else if (a === 'tip') { tip(e); }

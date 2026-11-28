@@ -312,6 +312,13 @@ img{display:block}
 .opts span{padding:10px 22px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;transition:.16s}
 .opts span:hover{border-color:var(--pink);color:var(--pink);background:var(--pink-l)}
 
+/* 起名弹窗 */
+.nm-sug{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nm-chip{font-size:12.5px;padding:6px 13px;border-radius:100px;background:#f5f5f9;
+  color:var(--ink2);cursor:pointer;transition:.16s;user-select:none}
+.nm-chip:hover{background:var(--pink-l);color:var(--pink)}
+.nm-chip:first-child{background:#fff5f7;color:var(--pink-d);font-weight:600}
+
 .toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);background:rgba(30,30,38,.92);
   color:#fff;padding:11px 22px;border-radius:100px;font-size:13.5px;z-index:999;opacity:0;
   transition:.3s;pointer-events:none;max-width:80vw;text-align:center}
