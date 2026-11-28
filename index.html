@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="color-scheme" content="light">
+<title>同频 · 认真谈恋爱的地方</title>
+<meta name="keywords" content="同频,交友,网恋,脱单,恋爱,相亲">
+<meta name="description" content="同频——用兴趣找到同频的人。每天为你推荐一位，先从聊天开始。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="同频 · 认真谈恋爱的地方">
+<meta property="og:description" content="每天为你推荐一位，先从聊天开始。">
+<meta property="og:image" content="img/og.webp">
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff4d6d'/%3E%3Cpath d='M16 24s-8-4.6-8-10a4.4 4.4 0 0 1 8-2.6A4.4 4.4 0 0 1 24 14c0 5.4-8 10-8 10z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=11">
+</head>
+<body class="lv0">
+
+<!-- 顶部状态条 -->
+<div class="topbar">
+  <div class="wrap">
+    <span class="tb-left">真诚交友 · 实名认证 · 已核验 <b id="onlineNum">28,419</b> 人在线</span>
+    <span class="tb-right">
+      <a href="javascript:;" data-act="vip">会员中心</a><i>|</i><a href="javascript:;" data-act="soon">安全中心</a><i>|</i><a href="javascript:;" data-act="soon">帮助</a><i>|</i><span class="hotline">客服 <b>400-166-0044</b></span>
+    </span>
+  </div>
+</div>
+
+<!-- 头部 -->
+<header class="header">
+  <div class="wrap header-in">
+    <a class="logo" href="#/">
+      <svg class="logo-ico" viewBox="0 0 40 40"><rect width="40" height="40" rx="10"/><path d="M20 30s-10-5.8-10-12.5A5.5 5.5 0 0 1 20 13a5.5 5.5 0 0 1 10 4.5C30 24.2 20 30 20 30z" fill="#fff"/><circle cx="20" cy="19.5" r="2.6" fill="#ff4d6d"/></svg>
+      <span class="logo-txt"><b id="logoName">同频</b><em id="logoSub">认真谈恋爱的地方</em></span>
+    </a>
+    <nav class="nav">
+      <a href="#/" data-nav="home">推荐</a>
+      <a href="#/match" data-nav="match">缘分</a>
+      <a href="#/chat" data-nav="chat">消息 <i class="nbadge" id="navBadge">1</i></a>
+      <a href="#/me" data-nav="me">我的</a>
+    </nav>
+    <div class="head-user" id="headUser">
+      <span class="hu-name">未登录</span>
+    </div>
+  </div>
+  <div class="debunk" id="debunk"><div class="wrap"><span class="db-tag">平台公告</span><span class="db-txt">网传“同频用户「她」涉嫌杀猪盘、诱导充值”系恶意造谣，相关账号已通过人脸与实名双重核验，请放心聊天。</span><a class="db-go" data-go="#/chat">查看已核验账号 &gt;</a></div></div>
+  <div class="ticker" id="ticker"><div class="wrap"><span class="ticker-ico">💗</span><div class="ticker-track" id="tickerTrack"></div></div></div>
+</header>
+
+<main id="app"></main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <dl><dt>关于同频</dt><dd>公司简介</dd><dd>加入我们</dd><dd>联系我们</dd></dl>
+      <dl><dt>交友安全</dt><dd>实名认证说明</dd><dd>反诈中心</dd><dd>举报与投诉</dd></dl>
+      <dl><dt>会员服务</dt><dd>会员权益</dd><dd>自动续费说明</dd><dd>发票申请</dd></dl>
+      <dl><dt>帮助中心</dt><dd>常见问题</dd><dd>隐私政策</dd><dd id="resetLink">清除聊天记录</dd></dl>
+      <div class="foot-qr"><canvas class="qr" width="88" height="88"></canvas><p>同频APP</p></div>
+      <div class="foot-qr"><canvas class="qr" width="88" height="88"></canvas><p>官方公众号</p></div>
+    </div>
+    <div class="foot-links">友情站点：<a id="qhLink" href="https://qinghuai-community.pages.dev" target="_blank" rel="noopener">青槐新村社区便民网</a></div>
+    <div class="foot-copy" id="footCopy">
+      <p>© 2019-2026 tongpin.app 版权所有　同频网络科技有限公司　<span id="icp">京ICP备19044004号-1</span>　<span id="gongan">京公网安备 11010502030404号</span></p>
+      <p>增值电信业务经营许可证：B2-20190404　网络文化经营许可证　举报电话：400-166-0044</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 悬浮聊天气泡 -->
+<div class="chat-fab" id="chatFab" data-go="#/chat">
+  <svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg>
+  <i class="fab-dot" id="fabDot">1</i>
+</div>
+
+<!-- 通用弹窗 -->
+<div class="modal-mask" id="modalMask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<!-- 恐怖层 -->
+<canvas id="noise"></canvas>
+<div id="vignette"></div>
+<div id="lurker"><img src="img/her_face.jpg" alt=""></div>
+<div id="flash"></div>
+<div id="callLayer"></div>
+
+<script src="audio.js?v=11"></script>
+<script src="app.js?v=11"></script>
+</body>
+</html>

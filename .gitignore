@@ -1,0 +1,17 @@
+# 原图备份（体积大，且不上线）
+img_src/
+
+# 图片生成脚本（会把设计和剧透带进公开仓库）
+make_images.py
+to_webp.py
+
+# 未压缩的 jpg（已转 WebP）
+img/*.jpg
+
+# 系统文件
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# 完整玩法说明（含剧透，不上线）
+README.local.md
