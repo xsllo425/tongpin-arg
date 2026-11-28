@@ -45,7 +45,7 @@ const PEOPLE = [
 ];
 
 /* 图片路径：统一走 WebP，版本号用于破缓存 */
-const V = 12;
+const V = 13;
 const P = n => `img/${n}.webp?v=${V}`;
 const HER_P = n => `img/${n}.webp?v=${V}`;
 

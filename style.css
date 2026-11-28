@@ -550,7 +550,11 @@ body.lv5 .sound-toggle,body.lv5 .sound-hint{display:none}
   .end h1{font-size:26px;letter-spacing:6px}
   .end-card{padding:24px 20px}
   .end-card p{font-size:13px}
-  .seal{width:100px;height:100px;right:16px;bottom:16px;font-size:10px}
+  /* 手机：印章缩一圈，压在卡片右下角空白处，不盖住「特别说明」正文 */
+  .end-card{padding-bottom:96px}
+  .seal{width:96px;height:96px;right:14px;bottom:10px;top:auto;font-size:9px;line-height:1.5}
+  .seal span{font-size:15px}
+  .seal b{font-size:10px;letter-spacing:1px;font-weight:700}
   .end-photo figure{width:calc(50% - 8px)}
   .end-tip{gap:8px}
   .end-tip a{font-size:12px;padding:9px 14px}
